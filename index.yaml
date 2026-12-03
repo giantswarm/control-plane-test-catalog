@@ -59153,6 +59153,51 @@ entries:
       artifacthub.io/links: |
         - name: Support
           url: https://github.com/giantswarm/dashboards/issues
+      io.giantswarm.application.metadata: https://giantswarm.github.io/control-plane-test-catalog/dashboards-4.36.1-rb6a8337ct20261203162147hfd21b1b.tgz-meta/main.yaml
+      io.giantswarm.application.readme: https://raw.githubusercontent.com/giantswarm/dashboards/refs/tags/v4.36.1-rb6a8337ct20261203162147hfd21b1b/README.md
+      io.giantswarm.application.team: atlas
+      io.giantswarm.application.values-schema: https://raw.githubusercontent.com/giantswarm/dashboards/refs/tags/v4.36.1-rb6a8337ct20261203162147hfd21b1b/helm/dashboards/values.schema.json
+    apiVersion: v2
+    appVersion: 4.36.1-rb6a8337ct20261203162147hfd21b1b
+    created: "2026-12-03T16:23:14.196182202Z"
+    dependencies:
+    - condition: observability.enabled
+      name: observability
+      repository: ""
+      version: 1.0.0
+    - condition: kubernetes.enabled
+      name: kubernetes
+      repository: ""
+      version: 1.0.0
+    - condition: cloud.enabled
+      name: cloud
+      repository: ""
+      version: 1.0.0
+    - condition: security.enabled
+      name: security
+      repository: ""
+      version: 1.0.0
+    - condition: networking.enabled
+      name: networking
+      repository: ""
+      version: 1.0.0
+    - condition: app_platform.enabled
+      name: app_platform
+      repository: ""
+      version: 1.0.0
+    description: Grafana dashboards accessible by Giant Swarm customers
+    digest: e6df80472c51e80e787c2972dafee04d53a9ba8fe269fe8681ef52ab4ec8e55c
+    home: https://github.com/giantswarm/dashboards
+    icon: https://s.giantswarm.io/app-icons/grafana/1/light.svg
+    name: dashboards
+    urls:
+    - https://giantswarm.github.io/control-plane-test-catalog/dashboards-4.36.1-rb6a8337ct20261203162147hfd21b1b.tgz
+    version: 4.36.1-rb6a8337ct20261203162147hfd21b1b
+  - annotations:
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Support
+          url: https://github.com/giantswarm/dashboards/issues
       io.giantswarm.application.metadata: https://giantswarm.github.io/control-plane-test-catalog/dashboards-4.36.1-r5fed78d5t20261203143245h4e05376.tgz-meta/main.yaml
       io.giantswarm.application.readme: https://raw.githubusercontent.com/giantswarm/dashboards/refs/tags/v4.36.1-r5fed78d5t20261203143245h4e05376/README.md
       io.giantswarm.application.team: atlas
@@ -138994,4 +139039,4 @@ entries:
     urls:
     - https://giantswarm.github.io/control-plane-test-catalog/vertical-pod-autoscaler-crd-4.1.3-r4c02ffect20261106221855h8850c7d.tgz
     version: 4.1.3-r4c02ffect20261106221855h8850c7d
-generated: "2026-12-03T16:14:43.742390072Z"
+generated: "2026-12-03T16:23:14.156882952Z"
