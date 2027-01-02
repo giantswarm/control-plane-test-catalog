@@ -1,0 +1,82 @@
+# PagerDuty Configuration
+
+> ⚠️ **SECURITY NOTICE**: This repository contains customer-sensitive information including team member details, email addresses, and PagerDuty configuration data. This repository must remain private.
+
+PagerDuty configuration managed via [Crossplane](https://crossplane.io/) and deployed as a Helm chart on the **gazelle** cluster. [Flux](https://fluxcd.io/) applies changes automatically when PRs merge to main.
+
+## Overview
+
+This repo manages most PagerDuty resources — schedules, escalation policies, services, and integrations — for routing alerts from Alertmanager instances to the correct on-call teams.
+Note: users are automagically managed via SCIM.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for a full technical overview.
+See [docs/paging-flow.md](docs/paging-flow.md) for how an alert becomes pages.
+
+## How it works
+
+1. Configuration lives in [`helm/pagerduty-config/values.yaml`](helm/pagerduty-config/values.yaml)
+2. Open a PR with your change — CI runs `helm lint` and `helm template`
+3. On release, Flux picks up the change and applies it to the gazelle cluster
+4. Crossplane reconciles the PagerDuty resources
+
+
+## Common operations
+
+See [QUICKSTART.md](QUICKSTART.md) for step-by-step guides:
+
+### Get integration keys
+
+```bash
+# All keys (JSON)
+./scripts/get-integration-keys.sh --format json
+
+# One team across all clusters
+./scripts/get-integration-keys.sh --team moose
+
+# One cluster across all teams
+./scripts/get-integration-keys.sh --cluster cluster-agama
+
+# One team, one cluster
+./scripts/get-integration-keys.sh --team moose --cluster cluster-agama
+```
+
+### Change a schedule's users
+
+`scheduleIds` holds one PagerDuty schedule per escalation level, by position. It is not tied to a person. Keep `len(scheduleIds)` equal to `len(users)`.
+
+The chart fails to render when a schedule has more `scheduleIds` than `users`, or references a user that is not in `users`. `make helm-test` and CI check both rules.
+
+- **Remove a user:** remove them from `users` and remove the **last** entry from `scheduleIds` in the same PR.
+- **Add a user:** append them to `users` and leave `scheduleIds` unchanged. After the release, wait until the new Schedule CR is `Ready`, then sync the IDs in a second PR:
+
+  ```bash
+  ./scripts/sync-schedule-ids.sh          # dry-run
+  ./scripts/sync-schedule-ids.sh --apply  # append missing IDs to values.yaml
+  ```
+
+  Until that second PR is merged, the escalation policy has no rule for the new level.
+- **Move a user:** do the removal and the addition in one PR, then sync.
+
+Do not edit `catchupId`, `policyId`, or the existing `scheduleIds` entries. See [QUICKSTART.md](QUICKSTART.md) for the step-by-step guides.
+
+### Urgent email service
+
+An email to the Google Group address pages the on-call engineers of every team and area. The chart builds the escalation policy from `teams:` and `areas:` in `values.yaml`. The Google Group decides who may send.
+
+See [SETUP_INSTRUCTIONS.md](SETUP_INSTRUCTIONS.md) for the full setup guide.
+
+## Testing
+
+```bash
+# Render all templates locally
+make helm-template
+
+# Lint the chart
+make helm-lint
+```
+
+See [scripts/README.md](scripts/README.md) for test alert scripts that let you trigger and resolve test incidents via Alertmanager or directly via the PagerDuty Events API.
+
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md).
